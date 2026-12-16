@@ -6,6 +6,7 @@
 <title>Maison Corcuera · Estética avanzada</title>
 <meta name="description" content="Maison Corcuera — estética avanzada en Castejón, Navarra, por Laura F. Corcuera. Láser, tratamientos faciales y cuidado de la piel. Próxima apertura.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/stage-sprite-lo.webp" type="image/webp" fetchpriority="high" media="(prefers-reduced-motion: no-preference)">
 <link rel="preload" as="image" href="assets/stage-sprite.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)">
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -380,7 +381,12 @@ const BLUR=16;                                 /* px of blur the footage arrives
 const reel=$('reel'),stageEl=$('reelStage'),canvas=$('reelCanvas'),ctx=canvas.getContext('2d');
 const cartel=$('cartel'),caption=$('caption'),dots=caption.querySelectorAll('.dot');
 const reelCue=$('reelCue'),heroCue=$('heroCue'),toTop=$('toTop'),closing=$('contacto');
-const sprite=new Image();
+/* two layers of the same sheet: a light one (1/4 size, ~0.1 MB) that arrives
+   almost at once and covers the blurred opening, and the sharp one (~1.2 MB)
+   that takes over as soon as it lands, even mid-play */
+const spriteLo=new Image(),spriteHi=new Image();
+let sprite=null,spriteHiOk=false;
+let spriteReadyResolve;const spriteReadyP=new Promise(r=>spriteReadyResolve=r);
 let spriteReady=false,W=0,H=0,dpr=1,geo={s:1,x:0,y:0,w:0,h:0};
 const stage={state:'ready',frame:0,mix:0,blur:BLUR,video:1,sign:0,signBlur:0,cap:0,capIn:0,dots:0};
 
@@ -403,8 +409,8 @@ function layout(){
 }
 /* tiles touch in the sheet: sample 1px inside each edge so neighbours never bleed in */
 function drawTile(i,x,y,w,h){
-  const kx=w/FW,ky=h/FH;
-  ctx.drawImage(sprite,(i%COLS)*FW+1,Math.floor(i/COLS)*FH+1,FW-2,FH-2,x+kx,y+ky,w-2*kx,h-2*ky);
+  const kx=w/FW,ky=h/FH,sc=sprite.naturalWidth/(COLS*FW);
+  ctx.drawImage(sprite,((i%COLS)*FW+1)*sc,(Math.floor(i/COLS)*FH+1)*sc,(FW-2)*sc,(FH-2)*sc,x+kx,y+ky,w-2*kx,h-2*ky);
 }
 let shownDots=-1;
 function drawStage(){
@@ -538,7 +544,7 @@ async function goTo(i){
   playing=true;updateCue();
   if(from<2&&to>2&&starHome==='nav'){await wait(260);await flyStar(true);await wait(260)}
   await travel(from,to);
-  if(chapter){await playStage();await wait(320)}
+  if(chapter){await Promise.race([spriteReadyP,wait(6000)]);await playStage();await wait(320)}
   if(to<2&&starHome==='logo'){await wait(220);await flyStar(false)}
   settle();
 }
@@ -640,11 +646,17 @@ addEventListener('resize',()=>{
   drawStage();onFrame();syncStage();updateCue();
 });
 
-sprite.onload=()=>{spriteReady=true;drawStage()};
-/* WebP sheet (~40% lighter); the JPEG stays as fallback. Not fetched at all
-   under reduced motion, where the footage is never drawn. */
-sprite.onerror=()=>{if(!sprite.src.endsWith('.jpg'))sprite.src='assets/stage-sprite.jpg'};
-function loadSprite(){if(!sprite.src&&!reduce.matches)sprite.src='assets/stage-sprite.webp'}
+/* WebP sheets; the JPEG stays as fallback for the sharp layer. Nothing is
+   fetched under reduced motion, where the footage is never drawn. */
+function useSprite(img){sprite=img;spriteReady=true;spriteReadyResolve();drawStage()}
+spriteLo.onload=()=>{if(!spriteHiOk)useSprite(spriteLo)};
+spriteHi.onload=()=>{spriteHiOk=true;useSprite(spriteHi)};
+spriteHi.onerror=()=>{if(!spriteHi.src.endsWith('.jpg'))spriteHi.src='assets/stage-sprite.jpg';else spriteReadyResolve()};
+function loadSprite(){
+  if(spriteHi.src||reduce.matches)return;
+  spriteLo.src='assets/stage-sprite-lo.webp';
+  spriteHi.src='assets/stage-sprite.webp';
+}
 loadSprite();
 
 reduce.addEventListener('change',()=>{
