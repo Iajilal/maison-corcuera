@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Corcuera · Estética avanzada</title>
+<meta name="description" content="Maison Corcuera — estética avanzada en Castejón, Navarra, por Laura F. Corcuera. Láser, tratamientos faciales y cuidado de la piel. Próxima apertura.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#EEF0EB;      /* the one page colour: the reel fades into it, never to white */
+  --ink:#121c16;
+  --brand:#9EA18B;
+  --accent:#BCEB63;
+  --strong:#164B37;
+  --line:#d2d9d0;
+  --muted:#44524a;
+  --poster:#2E5A2F;
+  --cream:#E6D6AE;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:Arial,Helvetica,sans-serif;
+  --edge:clamp(20px,4.8vw,78px);
+  --nav:88px;
+  --foot:64px;
+}
+*{box-sizing:border-box}
+html{overscroll-behavior-y:none;background:var(--bg)}
+body{
+  margin:0;color:var(--ink);background:var(--bg);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(20,30,24,.075) 1px,transparent 1.4px);
+  background-size:25px 25px;
+}
+a{color:inherit;text-decoration:none;font:inherit}
+a:focus-visible{outline:3px solid var(--strong);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+::selection{background:var(--accent);color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.skip{position:absolute;left:var(--edge);top:-60px;background:var(--strong);color:#fff;padding:10px 16px;font-size:12px;z-index:40;transition:top .2s}
+.skip:focus-visible{top:14px;outline:3px solid var(--accent);outline-offset:0}
+
+.wrap{max-width:1510px;margin:auto;padding:0 var(--edge)}
+.star-glyph{display:block}
+.star-glyph path{fill:currentColor}
+
+/* nav */
+.nav{height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}
+.brandmark{display:inline-flex;align-items:center;gap:16px}
+.badge{width:40px;height:40px;border-radius:50%;background:var(--brand);display:inline-flex;flex:none;position:relative}
+.badge img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.nav-star{position:absolute;right:-4px;bottom:-4px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg);color:var(--strong);display:flex;align-items:center;justify-content:center}
+.nav-star svg{width:8px;height:8px;transition:opacity .2s}
+.divider{width:1px;height:30px;background:var(--line);flex:none}
+.wordmark{font-family:var(--serif);font-size:21px;line-height:1;letter-spacing:-.045em}
+.navlinks{display:flex;gap:32px;font-size:13px}
+.navlinks a{position:relative;padding-bottom:4px}
+.navlinks a:after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--strong);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.navlinks a:hover:after,.navlinks a:focus-visible:after{transform:scaleX(1)}
+
+.btn{border:0;background:none;color:var(--ink);padding:12px 0 12px 12px;display:inline-flex;gap:10px;align-items:center;font-size:13px;font-weight:600;transition:transform .2s,color .2s;width:fit-content}
+.btn:hover{transform:translateY(-2px);color:var(--strong)}
+.social{display:flex;gap:16px}
+.social-ic{width:20px;height:20px;border-radius:50%;overflow:hidden;display:inline-flex;flex:none;transition:transform .2s}
+.social-ic img{width:100%;height:100%;object-fit:cover;display:block}
+a.social-ic:hover{transform:translateY(-2px)}
+.social-ic.pending{opacity:.4}
+
+/* the star that leaves the nav badge and lands in the hero logo */
+.flying-star{position:fixed;left:0;top:0;width:12px;height:12px;color:var(--strong);pointer-events:none;z-index:25;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 7px rgba(188,235,99,.7))}
+.flying-star svg{width:100%;height:100%}
+
+/* hero — the official logo assembles itself on load */
+.hero{min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,3.6vh,36px);padding:clamp(36px,7vh,80px) 20px clamp(96px,14vh,140px);position:relative;text-align:center}
+.logo{margin:0;width:min(86vw,720px);color:var(--ink);font-weight:400}
+.logo svg{display:block;width:100%;height:auto;overflow:visible}
+.lg-rule{fill:none;stroke:currentColor;stroke-width:2}
+.lg-star{fill:var(--strong);transform-box:fill-box;transform-origin:center}
+/* light-green glow behind the dark star: it lights up once the star lands, then breathes */
+.lg-glow{transform-box:fill-box;transform-origin:center}
+/* Laura's signature, in the space beside MAISON: the pen writes the letters,
+   then the wave, then the stroke across. Masks drawn along the pen's path reveal it. */
+.lg-sig{color:var(--strong)}
+.lg-sig use{fill:currentColor;stroke:currentColor;stroke-width:5;stroke-linejoin:round}
+.sig-pen{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.sig-l{stroke-width:44;stroke-dasharray:3107 6214}
+.sig-w{stroke-width:24;stroke-dasharray:1918 3836}
+.sig-s{stroke-width:18;stroke-dasharray:908 1816}
+.js .sig-l{animation:sigL 1.15s cubic-bezier(.3,0,.6,1) 1.6s both}
+.js .sig-w{animation:sigW .75s cubic-bezier(.45,0,.35,1) 2.8s both}
+.js .sig-s{animation:sigS .3s cubic-bezier(.2,.6,.3,1) 3.5s both}
+@keyframes sigL{from{stroke-dashoffset:3167}to{stroke-dashoffset:0}}
+@keyframes sigW{from{stroke-dashoffset:1958}to{stroke-dashoffset:0}}
+@keyframes sigS{from{stroke-dashoffset:938}to{stroke-dashoffset:0}}
+.js .lg-glow{animation:lgFade .9s ease 1.3s both,lgGlow 4.4s ease-in-out 2.2s infinite}
+@keyframes lgGlow{50%{opacity:.55;transform:scale(1.22)}}
+.js .lg-maison{animation:lgUp .9s cubic-bezier(.2,.7,.2,1) .1s both}
+.js .lg-corcuera{animation:lgUp 1s cubic-bezier(.2,.7,.2,1) .28s both}
+.js .lg-rule{animation:lgDraw .9s cubic-bezier(.6,0,.2,1) .85s both}
+.js .lg-star{animation:lgStar 1s cubic-bezier(.2,.7,.2,1) .7s both}
+.js .lg-tag{animation:lgFade .8s ease 1.25s both}
+@keyframes lgUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes lgDraw{from{stroke-dasharray:197;stroke-dashoffset:197}to{stroke-dasharray:197;stroke-dashoffset:0}}
+@keyframes lgStar{from{opacity:0;transform:scale(0) rotate(-180deg)}to{opacity:1;transform:none}}
+@keyframes lgFade{from{opacity:0}to{opacity:1}}
+
+.byline{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(17px,2vw,22px)}
+.byline-vis{display:inline-grid}
+.byline-vis>span{grid-area:1/1;padding:.16em .45em .2em;white-space:nowrap}
+.byline .ghost{visibility:hidden}
+.byline .type{justify-self:start;background:var(--accent)}
+.js .byline:not(.typing):not(.done) .type{visibility:hidden}
+.caret{display:inline-block;width:2px;height:1em;background:var(--ink);margin-left:3px;vertical-align:-.14em;animation:blink 1s steps(1) infinite}
+.byline.done .caret{animation:caretOut .3s ease 2.2s forwards}
+@keyframes blink{50%{opacity:0}}
+@keyframes caretOut{to{opacity:0}}
+
+.cue{position:absolute;left:50%;bottom:clamp(22px,4vh,40px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 40px);text-align:center;font-size:12px;line-height:1.4;color:var(--muted)}
+/* both "Desplázate…" cues appear last, and only when a gesture will be answered */
+.js .cue{visibility:hidden;opacity:0;transition:opacity .5s,visibility 0s .5s}
+.js .cue.on,.reduced .cue{visibility:visible;opacity:1;transition:opacity .5s}
+.cue-line{width:1px;height:38px;background:var(--line);position:relative;overflow:hidden}
+.cue-line:after{content:'';position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--strong);animation:cueRun 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes cueRun{to{top:100%}}
+
+/* reel — the real opening footage: one still frame, one screen, it plays on its own */
+.reel{position:relative;height:100vh;height:100svh;overflow:hidden}
+.stage{position:absolute;inset:0}
+.reel canvas{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:filter,opacity}
+/* appears only while the page rests on the sign, waiting for the next gesture */
+.reel-cue{position:absolute;left:50%;bottom:clamp(12px,2.2vh,24px);transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 2 * (var(--edge) + 60px));text-align:center;font-size:12px;line-height:1.4;color:var(--muted);visibility:hidden;opacity:0;transition:opacity .45s,visibility 0s .45s}
+.reel-cue.on{visibility:visible;opacity:1;transition:opacity .45s}
+.reel-cue .cue-line{height:16px}
+.reduced .reel-cue{display:none}
+
+/* the comic caption that opens the chapter, in the panel's top-left corner */
+.caption{position:absolute;left:0;top:0;z-index:2;margin:0;padding:.42em .7em .5em;background:var(--accent);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font:italic 700 clamp(17px,2.1vw,25px)/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transform-origin:0 0;opacity:0;pointer-events:none}
+.caption .dot{opacity:0}
+.reduced .caption{display:none}
+
+/* the sign, rebuilt as part of the page */
+.cartel{--pw:min(80vw,46.2vh,392px);position:absolute;inset:0;margin:auto;width:var(--pw);height:calc(var(--pw) / .7);container-type:inline-size;will-change:opacity}
+.js .cartel{opacity:0}
+.cartel-paper{width:100%;height:100%;padding:2.4cqw;background:#fbfaf6;box-shadow:0 0 0 1px rgba(18,28,22,.14)}
+/* proportions measured on the filmed sign, so the match cut lines up */
+.cartel-panel{position:relative;height:100%;background:var(--poster);color:var(--cream);display:flex;flex-direction:column;align-items:center;padding:35.8cqw 5cqw 0;text-align:center}
+.cartel-panel:before{content:'';position:absolute;inset:2.4cqw;border:1px solid rgba(230,214,174,.5);pointer-events:none}
+.cartel-mark{display:block;width:100%;height:auto}
+.cartel-mark .lg-rule{stroke-width:2.6}
+.cartel-mark .lg-star{fill:var(--cream)}
+.cartel-when,.cartel-date{font-family:var(--serif);line-height:1.2}
+.cartel-when{margin:11cqw 0 0;font-weight:700;font-size:6.1cqw;letter-spacing:.09em;text-transform:uppercase}
+.cartel-date{margin:7.5cqw 0 0;font-size:6.2cqw;letter-spacing:.12em}
+
+.reduced .reel{height:auto;overflow:visible}
+.reduced .stage{position:relative;padding:clamp(48px,8vw,96px) 0;display:flex;justify-content:center}
+.reduced .reel canvas{display:none}
+.reduced .cartel{position:relative;inset:auto;margin:0;opacity:1!important;transform:none!important}
+
+/* colophon — the last screen: what Maison Corcuera does and where it is.
+   With the footer it fills exactly one viewport, so the last stop shows all of it. */
+.closing{min-height:calc(100vh - var(--foot));min-height:calc(100svh - var(--foot));padding:clamp(36px,6vh,80px) 0;text-align:center;display:grid;align-content:center;justify-items:center;gap:clamp(14px,2.4vh,22px)}
+.facts{margin:6px 0 2px;width:min(100%,660px);display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line)}
+.facts div{padding:16px 18px;font-size:15px;line-height:1.5;min-width:0}
+.facts div+div{border-left:1px solid var(--line)}
+.facts dt{font-size:12px;font-weight:700;color:var(--strong);margin-bottom:6px}
+.facts dd{margin:0;text-wrap:balance}
+.closing .badge{width:54px;height:54px}
+.closing h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,78px);letter-spacing:-.045em;line-height:.96;margin:0}
+.closing .by{font-size:clamp(15px,1.8vw,19px);font-family:var(--serif);font-style:italic;color:var(--strong);margin:0}
+.place{display:grid;gap:6px;margin:4px 0 0}
+.place strong{font-size:16px;letter-spacing:.02em}
+.place .addr{font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.place svg{width:13px;height:13px;color:var(--strong);flex:none}
+.place svg path{fill:currentColor}
+.closing .social{margin-top:6px}
+.closing .social-ic{width:34px;height:34px}
+
+.foot{min-height:var(--foot);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:12px 0;font-size:12px;color:var(--muted)}
+.foot a{border-bottom:1px solid currentColor}
+.foot a:hover{color:var(--strong)}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--strong);z-index:30}
+
+/* back to the start: appears as soon as the page leaves the top; it sits above
+   the footer line so it never covers the footer link on the last screen */
+.to-top{position:fixed;right:var(--edge);bottom:calc(var(--foot) + 14px);z-index:30;width:48px;height:48px;border-radius:50%;background:var(--strong);color:var(--accent);display:grid;place-items:center;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.to-top.on{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .3s}
+.to-top.on:hover{transform:translateY(-3px)}
+.to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.to-top:focus-visible{outline:3px solid var(--strong);outline-offset:3px}
+
+@media(max-width:850px){
+  :root{--nav:72px}
+  .navlinks{display:none}
+  .wordmark{font-size:18px}
+  .facts{grid-template-columns:1fr}
+  .facts div{padding:14px 4px}
+  .facts div+div{border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:420px){
+  .nav .btn .label{display:none}
+  .brandmark{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .caret{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="mcMaison" fill="currentColor" transform="translate(186.25806 73.71034) scale(0.064516 -0.075862)"><path transform="translate(0 0)" d="M848 31H755V658H848V689H657L447 169L263 689H66V658H122C140 658 150 650 152 635V117C152 82 143 56 124 40C117 34 95 31 58 31V0H278V31C239 31 217 34 210 41C193 58 185 83 185 117V617L406 10L421 11L663 620V31H570V0H848Z"/><path transform="translate(933 0)" d="M725 31H651L415 708H375L158 138C139 85 120 53 103 42C90 34 66 30 31 31V0H249V31C211 31 190 34 186 40C182 46 180 54 180 63C180 82 186 107 198 138L236 228H477L545 31H465V0H725ZM250 266 364 559 463 266Z"/><path transform="translate(1703 0)" d="M335 31H242V658H335V689H49V658H143V31H49V0H335Z"/><path transform="translate(2105 0)" d="M491 220C491 326 416 387 268 403C162 414 109 458 108 534C107 619 154 663 251 665C350 666 399 626 408 526H438V705H410C407 695 400 690 390 690C369 690 325 707 274 707C208 707 152 691 106 659C52 622 25 567 25 498C25 396 96 337 238 320C290 314 331 300 361 275C393 247 409 212 409 168C408 127 391 94 356 69C322 46 281 33 235 32C195 31 138 48 112 69C85 92 69 129 65 183H35L34 24C95 1 150 -10 197 -10C278 -10 345 8 398 43C460 84 491 143 491 220Z"/><path transform="translate(2640 0)" d="M663 341C663 452 636 541 581 607C527 674 453 707 360 707C273 707 201 675 144 610C85 542 55 454 54 347C53 247 82 162 142 91C203 21 275 -14 360 -14C447 -14 519 20 576 89C634 158 663 242 663 341ZM552 343C552 247 537 171 506 114C473 52 425 21 363 21C231 21 165 130 165 347C165 451 178 530 205 583C237 645 289 676 360 676C427 676 477 643 510 578C538 522 552 444 552 343Z"/><path transform="translate(3380 0)" d="M708 689H487V658C524 658 546 655 553 649C572 631 581 605 581 571V174L250 689H50V658H106C124 658 134 650 136 635V117C136 82 127 56 108 40C101 34 79 31 42 31V0H263V31C224 31 202 34 195 41C178 57 170 82 170 117V635L593 -17H616L614 571C614 605 623 631 640 648C647 655 669 658 708 658Z"/></g><g id="mcCorcuera" fill="currentColor" transform="translate(31.61727 174.05525) scale(0.105790 -0.121547)"><path transform="translate(0 0)" d="M585 128C546 89 511 62 478 47C438 28 390 19 334 20C277 21 232 52 198 111C165 171 148 249 148 344C148 559 213 669 342 675C462 680 508 627 517 512H547V669C513 682 489 690 474 693C440 700 395 704 339 704C253 704 181 672 123 607C63 540 33 452 32 344C31 245 61 160 121 89C181 19 254 -16 339 -16C398 -16 446 -7 484 10C526 29 564 63 599 112Z"/><path transform="translate(608 0)" d="M663 341C663 452 636 541 581 607C527 674 453 707 360 707C273 707 201 675 144 610C85 542 55 454 54 347C53 247 82 162 142 91C203 21 275 -14 360 -14C447 -14 519 20 576 89C634 158 663 242 663 341ZM552 343C552 247 537 171 506 114C473 52 425 21 363 21C231 21 165 130 165 347C165 451 178 530 205 583C237 645 289 676 360 676C427 676 477 643 510 578C538 522 552 444 552 343Z"/><path transform="translate(1326 0)" d="M469 54C473 50 474 46 474 42C474 37 469 33 460 31H432L431 -1C537 1 613 1 662 -1V29C626 32 602 40 591 54L386 332C444 336 492 353 528 383C565 416 584 458 584 511C584 564 564 608 524 638C481 671 418 689 337 689H34V658H127V31H34V0H312V31H219L217 327H278ZM482 513C485 408 426 356 304 356H217L219 658H325C426 658 479 610 482 513Z"/><path transform="translate(1984 0)" d="M585 128C546 89 511 62 478 47C438 28 390 19 334 20C277 21 232 52 198 111C165 171 148 249 148 344C148 559 213 669 342 675C462 680 508 627 517 512H547V669C513 682 489 690 474 693C440 700 395 704 339 704C253 704 181 672 123 607C63 540 33 452 32 344C31 245 61 160 121 89C181 19 254 -16 339 -16C398 -16 446 -7 484 10C526 29 564 63 599 112Z"/><path transform="translate(2592 0)" d="M723 692H503V661C541 661 563 658 570 652C587 636 596 610 596 573V247C596 92 531 15 402 15C276 15 213 84 213 223V661H307V692H32V661H124V219C124 158 145 105 186 60C232 10 294 -15 373 -15C470 -15 538 8 576 54C611 97 629 172 629 279V573C629 608 637 634 654 651C661 658 684 661 723 661Z"/><path transform="translate(3339 0)" d="M611 239C608 172 586 120 547 83C534 70 515 59 488 49C462 39 440 34 421 34L234 31V334H356C405 334 443 290 443 209H474V486H443C443 445 435 414 420 393C406 376 385 368 356 368H234V658L405 656C532 653 578 599 587 486H618L616 689H51V658H145V31H51V0H632L643 239Z"/><path transform="translate(4037 0)" d="M469 54C473 50 474 46 474 42C474 37 469 33 460 31H432L431 -1C537 1 613 1 662 -1V29C626 32 602 40 591 54L386 332C444 336 492 353 528 383C565 416 584 458 584 511C584 564 564 608 524 638C481 671 418 689 337 689H34V658H127V31H34V0H312V31H219L217 327H278ZM482 513C485 408 426 356 304 356H217L219 658H325C426 658 479 610 482 513Z"/><path transform="translate(4695 0)" d="M725 31H651L415 708H375L158 138C139 85 120 53 103 42C90 34 66 30 31 31V0H249V31C211 31 190 34 186 40C182 46 180 54 180 63C180 82 186 107 198 138L236 228H477L545 31H465V0H725ZM250 266 364 559 463 266Z"/></g><g id="mcTagline" fill="currentColor" transform="translate(121.93350 252.82032) scale(0.017325 -0.011230)"><path transform="translate(0 0)" d="M1068 173 1067 0H177V1436H1067V1263H391V808H935V641H391V173Z"/><path transform="translate(1284 0)" d="M920 1202Q910 1185 899.0 1177.0Q888 1169 871 1169Q853 1169 830.0 1185.5Q807 1202 772.5 1222.5Q738 1243 690.0 1259.5Q642 1276 575 1276Q512 1276 464.5 1259.5Q417 1243 385.0 1214.5Q353 1186 336.5 1147.5Q320 1109 320 1064Q320 1006 349.5 968.0Q379 930 427.0 903.0Q475 876 536.0 856.0Q597 836 661.0 814.5Q725 793 786.0 765.0Q847 737 895.0 694.5Q943 652 972.5 590.5Q1002 529 1002 440Q1002 345 969.5 262.0Q937 179 875.0 117.0Q813 55 722.5 19.5Q632 -16 517 -16Q448 -16 383.0 -2.5Q318 11 260.0 35.5Q202 60 151.5 94.5Q101 129 61 172L122 274Q131 286 143.5 294.0Q156 302 172 302Q193 302 220.5 280.0Q248 258 288.5 231.5Q329 205 385.5 183.0Q442 161 523 161Q589 161 641.0 178.5Q693 196 728.5 228.5Q764 261 783.0 307.0Q802 353 802 409Q802 472 773.0 512.0Q744 552 696.0 579.0Q648 606 587.0 625.0Q526 644 462.0 664.5Q398 685 337.0 712.0Q276 739 228.0 782.5Q180 826 151.0 891.5Q122 957 122 1053Q122 1130 152.0 1202.0Q182 1274 239.5 1329.5Q297 1385 381.0 1418.5Q465 1452 573 1452Q694 1452 795.5 1413.5Q897 1375 972 1303Z"/><path transform="translate(2502 0)" d="M1156 1258H700V0H488V1258H30V1436H1156Z"/><path transform="translate(3818 0)" d="M1068 173 1067 0H177V1436H1067V1263H391V808H935V641H391V173ZM1024 1854 698 1568Q681 1554 667.0 1550.0Q653 1546 630 1546H489L715 1820Q724 1832 732.5 1838.5Q741 1845 751.0 1848.5Q761 1852 774.0 1853.0Q787 1854 804 1854Z"/><path transform="translate(5102 0)" d="M1156 1258H700V0H488V1258H30V1436H1156Z"/><path transform="translate(6418 0)" d="M391 0H177V1436H391Z"/><path transform="translate(7116 0)" d="M1180 308Q1198 308 1211 294L1295 202Q1207 98 1080.5 41.0Q954 -16 776 -16Q620 -16 493.5 38.0Q367 92 277.5 189.0Q188 286 139.0 421.0Q90 556 90 718Q90 880 141.5 1015.0Q193 1150 286.0 1247.0Q379 1344 508.5 1398.0Q638 1452 795 1452Q948 1452 1067.0 1402.0Q1186 1352 1274 1269L1204 1170Q1197 1159 1186.5 1152.0Q1176 1145 1159 1145Q1140 1145 1114.5 1164.0Q1089 1183 1047.5 1206.5Q1006 1230 945.0 1249.0Q884 1268 793 1268Q686 1268 597.0 1230.5Q508 1193 443.5 1122.5Q379 1052 343.5 949.5Q308 847 308 718Q308 587 345.0 485.0Q382 383 447.0 312.0Q512 241 600.0 204.0Q688 167 790 167Q852 167 901.5 174.5Q951 182 992.5 197.0Q1034 212 1071.0 235.5Q1108 259 1144 292Q1152 299 1161.0 303.5Q1170 308 1180 308Z"/><path transform="translate(8579 0)" d="M940 535 727 1092Q704 1149 681 1236Q670 1193 658.5 1156.0Q647 1119 636 1090L424 535ZM1361 0H1197Q1169 0 1151.0 14.0Q1133 28 1125 50L998 383H365L238 50Q231 31 212.0 15.5Q193 0 166 0H2L574 1436H789Z"/><path transform="translate(10707 0)" d="M940 535 727 1092Q704 1149 681 1236Q670 1193 658.5 1156.0Q647 1119 636 1090L424 535ZM1361 0H1197Q1169 0 1151.0 14.0Q1133 28 1125 50L998 383H365L238 50Q231 31 212.0 15.5Q193 0 166 0H2L574 1436H789Z"/><path transform="translate(12200 0)" d="M1361 1436 777 0H586L2 1436H172Q200 1436 217.5 1422.0Q235 1408 244 1386L632 410Q646 374 659.5 331.0Q673 288 684 241Q694 288 706.0 331.0Q718 374 732 410L1119 1386Q1126 1406 1144.5 1421.0Q1163 1436 1190 1436Z"/><path transform="translate(13693 0)" d="M940 535 727 1092Q704 1149 681 1236Q670 1193 658.5 1156.0Q647 1119 636 1090L424 535ZM1361 0H1197Q1169 0 1151.0 14.0Q1133 28 1125 50L998 383H365L238 50Q231 31 212.0 15.5Q193 0 166 0H2L574 1436H789Z"/><path transform="translate(15186 0)" d="M1353 1436V0H1245Q1220 0 1203.5 9.0Q1187 18 1170 38L359 1087Q361 1060 362.5 1034.0Q364 1008 364 985V0H177V1436H287Q315 1436 329.0 1429.5Q343 1423 360 1400L1173 350Q1170 379 1168.5 406.5Q1167 434 1167 458V1436Z"/><path transform="translate(16847 0)" d="M1144 1357Q1144 1321 1122 1288L329 173H1130V0H50V84Q50 101 55.5 116.0Q61 131 70 145L865 1263H90V1436H1144Z"/><path transform="translate(18183 0)" d="M940 535 727 1092Q704 1149 681 1236Q670 1193 658.5 1156.0Q647 1119 636 1090L424 535ZM1361 0H1197Q1169 0 1151.0 14.0Q1133 28 1125 50L998 383H365L238 50Q231 31 212.0 15.5Q193 0 166 0H2L574 1436H789Z"/><path transform="translate(19676 0)" d="M1430 718Q1430 557 1378.5 425.0Q1327 293 1233.0 198.5Q1139 104 1008.0 52.0Q877 0 717 0H177V1436H717Q877 1436 1008.0 1384.0Q1139 1332 1233.0 1237.5Q1327 1143 1378.5 1010.5Q1430 878 1430 718ZM1212 718Q1212 846 1177.0 947.5Q1142 1049 1077.5 1119.5Q1013 1190 921.5 1227.0Q830 1264 717 1264H391V172H717Q830 172 921.5 209.0Q1013 246 1077.5 316.5Q1142 387 1177.0 488.0Q1212 589 1212 718Z"/><path transform="translate(21327 0)" d="M940 535 727 1092Q704 1149 681 1236Q670 1193 658.5 1156.0Q647 1119 636 1090L424 535ZM1361 0H1197Q1169 0 1151.0 14.0Q1133 28 1125 50L998 383H365L238 50Q231 31 212.0 15.5Q193 0 166 0H2L574 1436H789Z"/></g></defs></svg>
+<a class="skip" href="#main">Saltar al contenido</a>
+<a class="to-top" id="toTop" href="#inicio" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="flying-star" id="flyingStar" aria-hidden="true"><svg class="star-glyph" viewBox="0 0 64 64"><path d="M32 5Q37.4 26.6 59 32Q37.4 37.4 32 59Q26.6 37.4 5 32Q26.6 26.6 32 5Z"/></svg></div>
+
+<div class="wrap">
+<header class="nav">
+  <a href="#inicio" class="brandmark" aria-label="Maison Corcuera, inicio">
+    <span class="badge" aria-hidden="true">
+      <img src="assets/monogram.png" alt="">
+      <span class="nav-star" id="navStar"><svg class="star-glyph" viewBox="0 0 64 64"><path d="M32 5Q37.4 26.6 59 32Q37.4 37.4 32 59Q26.6 37.4 5 32Q26.6 26.6 32 5Z"/></svg></span>
+    </span>
+    <span class="divider" aria-hidden="true"></span>
+    <span class="wordmark">MAISON CORCUERA</span>
+  </a>
+  <nav class="navlinks" aria-label="Principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn" href="https://www.instagram.com/maisoncorcuera/" target="_blank" rel="noopener noreferrer">
+    <span class="social-ic" aria-hidden="true"><img src="assets/icon-instagram.png" alt=""></span>
+    <span class="label">Instagram ↗</span>
+  </a>
+</header>
+</div>
+
+<main id="main">
+<section class="hero" id="inicio">
+  <h1 class="logo">
+    <span class="sr-only">Maison Corcuera, estética avanzada</span>
+    <svg viewBox="24 10 592 252" aria-hidden="true" focusable="false">
+      <use class="lg-maison" href="#mcMaison"/>
+      <use class="lg-corcuera" href="#mcCorcuera"/>
+      <path class="lg-rule" d="M297 202H100"/>
+      <path class="lg-rule" d="M343 202H540"/>
+      <defs><radialGradient id="starGlow"><stop offset="0" stop-color="#BCEB63" stop-opacity=".95"/><stop offset=".5" stop-color="#BCEB63" stop-opacity=".42"/><stop offset="1" stop-color="#BCEB63" stop-opacity="0"/></radialGradient></defs>
+      <circle class="lg-glow" cx="320" cy="202" r="29" fill="url(#starGlow)"/>
+      <path class="lg-star" id="logoStar" d="M320 187Q323 199 335 202Q323 205 320 217Q317 205 305 202Q317 199 320 187Z"/>
+      <use class="lg-tag" href="#mcTagline"/>
+      <g class="lg-sig" transform="translate(456.76 -93.42) scale(0.14)">
+        <defs>
+          <path id="sigShape" fill-rule="evenodd" d="M 738 504 C 742.3 508.2 744.1 512.2 745.4 518 C 745.6 518.9 745.8 519.7 746 520.5 C 748.9 532.4 751.2 544.4 753.6 556.4 C 754.4 560 755.1 563.6 755.8 567.2 C 757 573.4 758.3 579.6 759.5 585.7 C 761.3 594.7 763.1 603.6 764.9 612.5 C 767.5 625.7 770.2 638.8 772.8 652 C 778 678.2 783.3 704.3 788.6 730.4 C 788.8 731.5 789 732.6 789.2 733.7 C 796 767.1 802.7 800.4 809.6 833.8 C 810.2 837 810.9 840.2 811.6 843.4 C 812.6 848.4 813.6 853.4 814.6 858.4 C 815 860.2 815.4 862 815.8 863.8 C 816.3 866.3 816.8 868.8 817.3 871.3 C 817.4 872 817.6 872.7 817.7 873.4 C 818.8 878.6 820.3 882.8 823 887.4 C 826.3 893.1 827.3 898.4 827 905 C 830 904.3 832.9 903.7 836 903 C 835.8 901.4 835.8 901.4 835.6 899.8 C 834.4 890.1 833.4 880.5 832.9 870.8 C 832.8 870 832.8 869.3 832.8 868.6 C 830.7 830.9 830.8 792.6 834 755 C 834.1 753.5 834.1 753.5 834.2 751.9 C 834.5 749.2 834.7 746.6 834.9 743.9 C 835 742.8 835 742.8 835.1 741.7 C 835.7 736.6 836.7 729.9 840.8 726.5 C 843.7 725.8 846 725.6 849 726 C 853.1 728.8 854 732.4 855 737 C 855.6 741.5 856.1 746 856.5 750.5 C 856.6 751.1 856.6 751.8 856.7 752.4 C 858.1 767.2 859.1 782 860 796.9 C 860.2 799.6 860.3 802.2 860.5 804.9 C 862 828.8 863.2 852.6 863.1 876.5 C 863.1 878.4 863 880.3 863 882.2 C 863 886.8 863 891.4 863 896 C 863.6 895.9 864.2 895.7 864.9 895.5 C 871.5 894 878 892.4 884.6 890.8 C 887.1 890.2 889.5 889.6 892 889 C 906.1 885.6 920.2 882.2 934.4 879 C 941.6 877.3 948.8 875.5 956 873.6 C 958.9 873 960.3 873 963 874 C 962.7 875 962.3 876 962 877 C 959.6 877.9 959.6 877.9 956.2 878.8 C 955.5 878.9 954.9 879.1 954.2 879.2 C 952.7 879.6 951.2 880 949.6 880.4 C 946.7 881.1 943.8 881.8 940.9 882.6 C 927 886.1 913 889.4 899.1 892.5 C 890.7 894.4 882.3 896.4 874 898.6 C 870.2 899.5 866.9 900.2 863 900 C 863 901.2 863 902.4 863.1 903.6 C 863.8 953.9 863.8 953.9 852 972 C 851.7 972.3 851.3 972.7 851 973 C 851 983.5 853.7 994.2 855.6 1004.4 C 855.9 1005.9 855.9 1005.9 856.2 1007.3 C 860 1032.8 860 1032.8 868 1057 C 868.4 1060.6 868.5 1062.3 866.4 1065.3 C 863.4 1067.4 861.6 1068 858 1068 C 855 1066.5 853.4 1065.1 852.3 1061.9 C 851.8 1059 851.3 1056 850.9 1053.1 C 848.2 1035.4 844 1018 840 1000.6 C 839.8 999.5 839.5 998.3 839.2 997.1 C 838.7 995 838.2 992.8 837.7 990.6 C 837.5 989.6 837.2 988.6 837 987.6 C 836.8 986.8 836.6 985.9 836.4 985.1 C 836 983 836 983 836 981 C 835 981 834.1 980.9 833.1 980.9 C 823.2 979.4 815.2 970.2 809.2 962.9 C 808 961 808 961 808 959 C 804.7 962.2 801.7 965.5 798.6 968.9 C 786.6 982.2 772.1 995 753.3 996.2 C 742.3 996.7 734.4 995.2 725.9 987.9 C 722.2 984.4 722.2 984.4 721 982 C 720.2 987.5 720 992.7 720 998.2 C 720.7 1190.5 720.7 1190.5 678 1239 C 677.2 1240 676.5 1240.9 675.7 1241.9 C 660.9 1259.6 636.6 1268.4 614.3 1270.7 C 549.5 1275.4 486.6 1245.3 430.1 1217.2 C 429.3 1216.8 428.5 1216.4 427.7 1216 C 419.1 1211.7 410.7 1207.4 402.5 1202.5 C 399.9 1201 397.3 1199.6 394.6 1198.3 C 386.2 1194.2 378.2 1189.4 370.1 1184.8 C 366.2 1182.6 362.4 1180.4 358.5 1178.2 C 347 1171.6 335.4 1164.9 323.9 1158.2 C 314.4 1152.6 304.8 1147.1 295.1 1141.5 C 290.6 1138.9 286 1136.3 281.5 1133.7 C 277.7 1131.4 273.8 1129.2 270 1127 C 269.2 1126.5 268.4 1126 267.5 1125.6 C 234.1 1106.3 199.9 1088.4 165 1072 C 164.8 1072.9 164.6 1073.8 164.4 1074.8 C 149 1146.8 149 1146.8 134.8 1177.9 C 134.3 1179 134.3 1179 133.8 1180 C 131.5 1184.9 128.6 1188 123.5 1189.9 C 120.1 1190 118.7 1189.1 116 1187 C 111.3 1180.6 112.9 1173.4 114 1166 C 119.9 1131 129.6 1096 145 1064 C 143.2 1063.2 141.4 1062.5 139.6 1061.7 C 138.5 1061.3 137.5 1060.8 136.5 1060.4 C 134.8 1059.7 134.8 1059.7 133 1059 C 132.4 1058.7 131.8 1058.5 131.2 1058.2 C 123.4 1055 115.2 1055.5 106.9 1055.5 C 76.8 1055.3 76.8 1055.3 68 1049 C 66.4 1045.8 66.5 1042.5 67 1039 C 69.2 1036 70.5 1035.2 74 1034 C 79.4 1033.8 84.1 1034.2 89.4 1035.4 C 90.1 1035.6 90.9 1035.8 91.6 1035.9 C 96.1 1037.1 100.4 1038.5 104.8 1040.3 C 119.9 1046.3 132.7 1048.4 149 1047 C 150.1 1046.9 151.3 1046.8 152.5 1046.7 C 157 1045.4 158.7 1042.4 161.2 1038.6 C 164.6 1032.3 165 1025.2 165.7 1018.2 C 166 1014.8 166.4 1011.4 166.8 1007.9 C 171.8 963 171.1 915.5 166.3 870.6 C 166 867.8 165.7 865 165.4 862.3 C 163.3 841.3 160.7 820.4 157.5 799.5 C 157.4 798.5 157.4 798.5 157.2 797.5 C 156.3 791.4 155.3 785.2 154.4 779.1 C 153.8 775.4 153.1 771.6 152.6 767.9 C 152.4 766.8 152.2 765.6 152 764.5 C 150.5 755 150.5 755 153 750 C 154.6 748.1 154.6 748.1 157 747 C 161.7 747 163.9 747.1 167.5 750.1 C 169.6 754.1 169.5 756.4 169 761 C 168.5 761.6 168 762.3 167.5 763 C 165.7 765.4 165.7 766.5 165.8 769.5 C 165.8 770.4 165.9 771.3 165.9 772.2 C 166 773.3 166 774.3 166.1 775.3 C 166.1 776.4 166.2 777.5 166.3 778.6 C 167.1 794.6 168.7 810.5 170.2 826.5 C 176.4 893.3 179 959 172 1026 C 173 1025.5 173.9 1025 174.9 1024.5 C 176.2 1023.9 177.5 1023.2 178.8 1022.6 C 179.4 1022.2 180 1021.9 180.7 1021.6 C 193 1015.4 207.9 1017 220.7 1021.2 C 227.9 1023.7 234.8 1026.9 241.7 1030 C 244.8 1031.4 247.9 1032.7 251 1034 C 251.2 1033.1 251.3 1032.2 251.5 1031.3 C 256.2 1006.2 265.4 974.8 286.2 958.2 C 293.1 953.5 299.6 951.8 308 953 C 315.4 955.2 320.8 960.7 325 967 C 326.1 967.5 327.3 968 328.5 968.5 C 332 970 332 970 334 973 C 334.5 975.5 334.9 977.9 335.3 980.4 C 337.5 992.7 342 1004 351 1013 C 358.1 1012.8 365.2 1011.3 372.1 1009.9 C 373.6 1009.7 373.6 1009.7 375 1009.4 C 377.4 1008.9 379.7 1008.5 382 1008 C 388.5 986.7 393.7 965 390.4 942.5 C 390 939 390 939 391.5 936.1 C 394.8 933.4 396.7 932.9 401 933 C 403.7 935 403.7 935 406 938 C 406.3 940.8 406.3 943 406.1 945.8 C 405.4 964.8 411.1 982.2 420 999 C 425.6 998 431.2 997 437 996 C 438.1 989.6 439.2 983.1 440.1 976.7 C 440.3 975.6 440.5 974.5 440.6 973.3 C 441.2 968.2 441.3 963.5 440.1 958.6 C 439.1 954 438.6 949.4 438.2 944.7 C 438.1 944 438.1 943.3 438 942.6 C 437.7 938.1 438.2 935.5 441 932 C 443.8 930.5 443.8 930.5 447 930 C 450.1 931.1 452.3 931.9 454.2 934.7 C 455.3 937.8 455.1 940.3 455 943.5 C 455 945.4 455 945.4 454.9 947.4 C 454.9 950 454.8 952.7 454.7 955.4 C 454.4 968.2 458.4 978.1 465 989 C 467 988.6 469 988.1 471.1 987.7 C 472.8 987.4 474.5 987 476.2 986.6 C 480.2 985.8 484.2 985 488.2 984.1 C 489.5 983.8 490.7 983.5 491.9 983.2 C 493 983 494.1 982.8 495.2 982.5 C 498 982 498 982 502 982 C 503.4 968.1 504.3 954.6 503.2 940.7 C 502.6 932 502.6 932 506 928 C 508.7 925.9 510.1 925 513.6 925.1 C 518.1 926.8 520.1 929.9 522.1 934.2 C 522.8 935.9 523.5 937.6 524.2 939.2 C 525 941 525.8 942.9 526.6 944.6 C 527 945.5 527.4 946.4 527.8 947.4 C 529.6 951.3 531.5 955.1 533.4 958.9 C 533.7 959.6 534 960.2 534.4 960.9 C 536.1 964.4 538 967.7 540 971 C 548.8 970.5 557.1 968.5 565.6 966.4 C 567 966.1 568.4 965.8 569.8 965.4 C 573.2 964.6 576.6 963.8 580 963 C 588.8 932.7 588.8 932.7 582.8 902.5 C 580.8 899.1 579.4 897.2 576 895 C 573.9 894.7 573.9 894.7 571.6 894.7 C 568 894.4 567 894 563.9 891.8 C 562 889 562 889 561.4 886 C 562.2 881.9 563.6 880.4 567 878 C 570.9 877.3 574.3 877.8 578 879 C 609.5 882 658.9 871.6 686.1 855.1 C 689.2 853.2 690 853 693.9 853 C 698.6 854.5 698.6 854.5 700 857 C 700.4 860.1 700.6 862 700 865 C 697.3 868.2 694.2 869.4 690.4 870.8 C 676.4 876.1 664.1 886.9 653.3 896.9 C 651.2 898.9 649 900.7 646.8 902.6 C 642.8 906.1 639.4 909.9 636 914 C 635.2 914.9 634.5 915.9 633.7 916.8 C 628.8 922.8 624.6 929 621 935.9 C 620.4 936.9 620.4 936.9 619.9 938 C 617 943.5 615 948.7 615 955 C 616.2 954.7 617.4 954.4 618.7 954.1 C 630 951.4 641.4 948.7 652.8 946 C 658.6 944.6 664.5 943.2 670.3 941.8 C 676 940.5 681.6 939.1 687.2 937.8 C 689.4 937.3 691.6 936.8 693.7 936.3 C 696.7 935.5 699.7 934.8 702.8 934.1 C 703.6 933.9 704.5 933.7 705.5 933.5 C 706.3 933.3 707.1 933.1 708 932.9 C 709 932.6 709 932.6 710.1 932.4 C 712 932 712 932 715 932 C 715 931 715 930.1 715 929.1 C 715 905.2 715 881.4 715 857.5 C 714.9 846 714.9 834.4 714.9 822.9 C 714.8 723.7 714.8 723.7 715.9 679.6 C 716 677.1 716.1 674.6 716.1 672.1 C 716.3 662.9 716.6 653.8 716.9 644.6 C 716.9 643.3 717 642 717 640.6 C 718.1 604.7 719.4 568.8 722.6 532.9 C 722.7 531.6 722.8 530.3 722.9 529 C 724.6 511 724.6 511 728.2 505.9 C 731.9 503.4 733.7 503.1 738 504Z M 591 965 C 589 967.8 588 970.7 586.9 973.9 C 586.3 975.7 585.6 977.4 584.9 979.1 C 584.6 980 584.3 980.8 584 981.7 C 580 991.2 574.5 997.5 565.5 1002.4 C 559.2 1003.9 554.5 1003.4 548.9 1000.3 C 541.4 995.2 536.8 987.6 532 980 C 525.5 980.5 519.3 981.5 513 983 C 512.7 984.1 512.4 985.3 512 986.4 C 505.6 1009.4 505.6 1009.4 495.4 1016.9 C 488.5 1019.1 481.5 1019.1 474.9 1016.1 C 467.1 1011.7 460.5 1004.7 456 997 C 453.4 997.3 450.7 997.7 448 998 C 447.6 999 447.2 1000 446.8 1001.1 C 446.3 1002.5 445.8 1003.8 445.2 1005.2 C 445 1005.9 444.7 1006.5 444.5 1007.2 C 442.4 1012.5 440.1 1016.5 435.3 1019.9 C 429.7 1021.8 425.1 1021 419.8 1018.5 C 416.1 1015.1 413.6 1011.3 411 1007 C 407.6 1007.2 404.3 1007.5 401 1008 C 399.8 1008.1 399.8 1008.1 398.5 1008.3 C 394.5 1009.2 392.6 1010.1 390.3 1013.7 C 389.3 1015.8 388.3 1017.9 387.3 1020 C 384.6 1026.2 380.5 1030 374.5 1033.1 C 368.7 1035.2 363.6 1034.9 357.9 1032.9 C 352.9 1030.6 348.9 1028.2 345.2 1024.1 C 343 1021.5 343 1021.5 339.8 1020.8 C 337.3 1021 337.3 1021 334 1022 C 333.6 1023.2 333.2 1024.4 332.8 1025.7 C 332.2 1027.5 331.6 1029.2 331 1031 C 330.6 1032 330.3 1033.1 329.9 1034.2 C 326.2 1044.7 320.9 1053.3 311 1059 C 305.6 1061.4 300.9 1061 295.2 1060.8 C 288.2 1060.6 283.2 1060.6 277.8 1065.5 C 273.7 1069 269.3 1069.4 264.2 1069.3 C 260.7 1068.8 258.6 1067.3 256 1065 C 252.3 1060 252.1 1054.7 251.4 1048.6 C 249.6 1044 247.8 1043.1 243.5 1040.9 C 239.3 1039.4 235.9 1040.1 231.5 1041 C 229.7 1041.3 227.8 1041.6 226 1041.9 C 225 1042.1 224 1042.3 223 1042.5 C 217.8 1043.4 212.6 1044.1 207.3 1044.8 C 205.2 1045.1 203 1045.4 200.9 1045.7 C 197.6 1046.2 194.3 1046.6 191 1047.1 C 187.8 1047.6 184.5 1048 181.3 1048.5 C 180.3 1048.6 179.3 1048.8 178.3 1048.9 C 177.4 1049 176.5 1049.2 175.5 1049.3 C 174.7 1049.4 173.9 1049.5 173.1 1049.6 C 170.8 1050 170.8 1050 168 1051 C 166.9 1053.9 166.9 1053.9 166.1 1057.4 C 165.8 1058.5 165.5 1059.7 165.3 1060.9 C 164.6 1063.9 164.6 1063.9 166.2 1065.6 C 168 1067 169.6 1068 171.7 1069 C 172.4 1069.3 173.1 1069.7 173.9 1070.1 C 175.1 1070.7 175.1 1070.7 176.3 1071.2 C 177.1 1071.7 177.9 1072.1 178.8 1072.5 C 180.5 1073.3 182.3 1074.2 184.1 1075.1 C 188.7 1077.3 193.2 1079.6 197.8 1081.9 C 198.7 1082.4 199.6 1082.8 200.6 1083.3 C 209.6 1087.8 218.5 1092.5 227.3 1097.5 C 230.3 1099.2 233.3 1100.8 236.3 1102.5 C 257.7 1114.3 278.9 1126.4 300.1 1138.8 C 308.6 1143.8 317.2 1148.7 325.8 1153.7 C 331.8 1157.1 337.7 1160.6 343.7 1164.1 C 352.1 1169.1 360.6 1173.9 369.1 1178.6 C 372.9 1180.8 376.8 1183 380.7 1185.3 C 393.7 1192.7 406.8 1199.7 420.1 1206.5 C 423.5 1208.3 426.9 1210 430.2 1211.8 C 471 1233.6 514.6 1252.5 560 1262 C 560.8 1262.2 561.6 1262.3 562.4 1262.5 C 573.9 1265 585.5 1265.3 597.2 1265.4 C 598 1265.4 598.7 1265.4 599.4 1265.4 C 626.9 1265.6 651.4 1257.1 671.4 1237.7 C 729.3 1176.5 715.6 1055.2 715 978 C 714.2 978.4 714.2 978.4 713.4 978.8 C 694.1 988.1 694.1 988.1 685.4 990.9 C 684.5 991.2 683.6 991.4 682.7 991.7 C 662.5 998 641.2 1000.2 621.4 991.1 C 613.5 986.6 607.7 980.6 605 971.8 C 604.3 968.9 603.6 966 603 963 C 596.8 963 596.8 963 591 965ZM 734 521 C 742.7 528.5 744.6 546.2 747.2 556.9 C 747.4 557.9 747.7 558.9 747.9 559.9 C 759.8 608.3 769.2 657.3 779 706.2 C 782.8 724.9 786.5 743.5 790.3 762.1 C 791.7 769 793.1 775.9 794.5 782.8 C 795.3 787.2 796.2 791.5 797.1 795.9 C 797.5 798 798 800.2 798.4 802.3 C 800.9 814.9 803.5 827.4 806.1 840 C 806.5 841.8 806.5 841.8 806.9 843.7 C 808.2 849.7 809.4 855.7 810.7 861.6 C 811.2 863.8 811.6 865.9 812.1 868 C 812.3 869 812.5 870 812.7 871 C 812.9 871.9 813.1 872.8 813.3 873.7 C 813.4 874.5 813.6 875.3 813.8 876.1 C 814 878 814 878 813 880 C 811.2 880.2 811.2 880.2 808.9 880.2 C 803.4 880.8 800.5 882.8 797 887 C 791.6 895.2 790.7 904.4 790 914 C 787.4 914.7 784.7 915.3 782 916 C 782.6 914.5 782.6 914.5 783.3 913.1 C 783.8 911.8 784.4 910.5 784.9 909.2 C 785.2 908.6 785.5 908 785.8 907.3 C 789 899.9 790.9 891.8 788.3 883.8 C 786.2 879.9 784 877.6 780 876 C 771 873.7 763.5 876.3 755.6 880.9 C 739.5 891.8 729.7 907.9 721 925 C 720.3 924.7 719.7 924.3 719 924 C 718.9 871.7 718.9 819.5 719.4 767.2 C 719.4 763.8 719.5 760.3 719.5 756.9 C 719.9 716.6 720.3 676.4 721.9 636.1 C 721.9 635 722 634 722 632.9 C 723.1 605.1 724.5 577.3 727.9 549.8 C 728.1 548.6 728.2 547.4 728.4 546.1 C 729.5 537.5 731.6 529.4 734 521ZM 715 936 C 715.1 941.2 714.9 946.2 714.4 951.4 C 713.9 957.4 714.2 963 715 969 C 692.5 982.6 664.3 993.7 637.8 987.4 C 627.5 984.7 620.8 980.2 615.3 971.2 C 613.7 967.4 613.5 964.1 613 960 C 617.9 958.8 622.9 957.6 627.8 956.4 C 628.6 956.2 629.4 956 630.2 955.8 C 641.9 952.9 653.7 950.1 665.5 947.3 C 666.1 947.2 666.8 947 667.5 946.8 C 674.2 945.2 680.9 943.7 687.7 942.1 C 690.8 941.3 694 940.6 697.1 939.8 C 698.3 939.6 699.4 939.3 700.6 939 C 701.7 938.8 702.7 938.5 703.8 938.3 C 704.8 938 705.7 937.8 706.6 937.6 C 713 936 713 936 715 936ZM 791 918 C 791.2 919 791.4 920.1 791.6 921.2 C 793.9 931.8 797.3 941.2 802 951 C 789.7 966.7 775.7 982.5 755 986 C 746.8 986.8 739.6 985.4 733.1 980.1 C 730.5 977.7 728.5 975.3 727 972 C 727 971.3 727 970.7 727 970 C 728.6 968.7 730.2 967.5 731.9 966.4 C 746 956.3 759.5 945.3 769.8 931.2 C 770.3 930.6 770.8 929.9 771.3 929.2 C 772.3 927.9 773.3 926.5 774.3 925.1 C 777.7 920.6 780.4 919.1 786 918.2 C 788 918 788 918 791 918ZM 310.2 967.6 C 313.6 970.6 316.6 973.6 318 978 C 317.7 983.8 316.3 989 314.4 994.5 C 314.2 995.3 313.9 996 313.7 996.8 C 310.8 1004.9 307.1 1012.5 303 1020 C 302.6 1020.9 302.3 1021.7 301.9 1022.6 C 299.2 1026.1 296 1026.3 291.9 1027 C 291.1 1027.2 290.3 1027.3 289.5 1027.5 C 287 1027.9 284.5 1028.4 281.9 1028.8 C 280.2 1029.1 278.5 1029.4 276.8 1029.8 C 264.6 1032 264.6 1032 262 1032 C 265.6 1008.3 274.1 982 294 967 C 299.4 963.8 304.8 964.9 310.2 967.6ZM 845 748 C 847.7 752.8 848.1 757.9 848.9 763.2 C 849.1 764.4 849.3 765.5 849.5 766.7 C 851.5 780.4 852.8 794.1 853.8 807.9 C 854 810 854.2 812 854.3 814 C 856.5 842 856.2 870 856 898 C 852.6 899.5 849.3 900.4 845.7 901.1 C 844.8 901.3 843.9 901.5 843 901.6 C 842.4 901.8 841.7 901.9 841 902 C 840.7 898.6 840.4 895.2 840.1 891.8 C 840 890.9 839.9 890 839.8 889 C 838.2 870.8 837.8 852.6 837.8 834.4 C 837.8 830.9 837.8 827.4 837.8 823.9 C 837.7 803.2 838.4 782.4 842.1 762 C 842.2 761 842.4 759.9 842.6 758.8 C 843.8 751.5 843.8 751.5 845 748ZM 663 876 C 661 877.9 659 879.7 657 881.6 C 656.4 882.1 655.8 882.7 655.2 883.2 C 652.2 886 649.2 888.7 646.1 891.3 C 628 907.1 611.2 927.7 604.8 951.2 C 604.5 952.1 604.3 953 604 954 C 603.8 954.9 603.7 955.8 603.5 956.7 C 601.5 959.7 600.3 959.6 596.9 960.3 C 595.2 960.6 593.6 960.8 592 961 C 592.1 960.3 592.3 959.7 592.4 959 C 593.1 956 593.8 952.9 594.4 949.9 C 594.8 948.3 594.8 948.3 595.1 946.7 C 599.5 926.8 599.6 909 592 890 C 593.2 889.8 594.3 889.5 595.5 889.3 C 601 888.1 606.4 887 611.9 885.9 C 612.9 885.7 613.8 885.5 614.8 885.3 C 627.9 882.5 640.8 879.8 653.8 876.6 C 654.7 876.4 655.6 876.1 656.6 875.9 C 657.4 875.7 658.2 875.5 659.1 875.3 C 661 875 661 875 663 876ZM 775 887 C 776.9 888.6 776.9 888.6 778 891 C 778.3 896.1 777.6 900.1 775.9 904.9 C 775.5 906.1 775.1 907.2 774.7 908.4 C 774.1 909.6 773.6 910.8 773 912 C 772.5 913 772.5 913 772.1 914.1 C 769.4 918.8 766.5 920.5 761.3 922 C 757.5 922.9 753.7 923.7 749.8 924.5 C 748.2 924.9 746.6 925.2 745.1 925.5 C 733.8 928 733.8 928 730 928 C 731.4 923.3 733.4 919.3 736.1 915.2 C 736.5 914.6 736.9 914 737.3 913.4 C 745.4 901.2 758.6 884.8 775 887ZM 153 1067 C 155.5 1067.5 155.5 1067.5 158 1068 C 157.5 1076.5 155.7 1084.6 153.7 1092.9 C 153.5 1093.6 153.3 1094.3 153.2 1095 C 150.3 1106.9 146.8 1118.5 142.9 1130.1 C 142.7 1130.8 142.4 1131.5 142.2 1132.3 C 139.6 1140.2 136.7 1148 133.4 1155.8 C 133.1 1156.4 132.8 1157.1 132.5 1157.7 C 130.8 1161.6 128.8 1164.8 126 1168 C 123.4 1134.3 139.1 1097 153 1067ZM 763 925 C 761.5 928.6 759.3 931 756.7 933.9 C 754.2 936.6 751.7 939.3 749.4 942.2 C 742.4 950.3 733.2 957.7 724 963 C 723.3 937.7 723.3 937.7 727 933 C 731.1 931 735.3 930.2 739.7 929.4 C 742.1 929 744.5 928.4 746.9 927.9 C 759.2 925 759.2 925 763 925ZM 232 1036 C 229.7 1038.3 228.8 1038.4 225.6 1038.8 C 224.7 1039 223.7 1039.1 222.8 1039.3 C 221.8 1039.4 220.8 1039.5 219.8 1039.7 C 218.7 1039.8 217.7 1040 216.6 1040.2 C 214.4 1040.5 212.2 1040.8 210.1 1041.1 C 206.7 1041.6 203.4 1042 200.1 1042.5 C 189.8 1044 179.4 1045.5 169 1046 C 170.2 1039.9 175.2 1036.6 180 1033 C 196.6 1024.1 215.7 1028.5 232 1036ZM 836 907 C 836.9 909.7 837.3 911.8 837.6 914.5 C 837.6 915.4 837.8 916.4 837.9 917.3 C 838 918.3 838 919.3 838.2 920.3 C 838.3 921.3 838.4 922.3 838.5 923.4 C 838.8 926.6 839.2 929.9 839.5 933.2 C 839.8 936.4 840.2 939.7 840.5 942.9 C 840.7 945 840.9 947 841.1 949 C 841.7 954.4 842.3 959.7 843 965 C 841.4 966 839.7 967 838 968 C 835.8 959.1 833.6 950.2 831.5 941.2 C 830.5 937.2 829.5 933.1 828.5 929.1 C 828.2 927.5 827.8 926 827.4 924.4 C 827.1 923.2 826.8 921.9 826.5 920.6 C 825.9 916.4 826.3 913.1 827 909 C 833.8 907 833.8 907 836 907ZM 856 902 C 855.5 920.4 854.3 938.5 848 956 C 847.7 956 847.3 956 847 956 C 846.5 951.6 845.9 947.2 845.4 942.8 C 845.2 941.3 845 939.8 844.8 938.4 C 841.9 915.1 841.9 915.1 841.9 909.4 C 842 908.6 842 907.7 842 906.9 C 842 906.2 842 905.6 842 905 C 844.1 904.5 846.3 904 848.4 903.5 C 850.2 903.1 850.2 903.1 852.1 902.7 C 855 902 855 902 856 902ZM 578 969 C 575.8 977.5 570.4 985.3 563 990 C 560.1 991 559.3 991.1 556.2 990.1 C 551.8 987.2 545.9 983.2 544.4 977.9 C 544.3 977.2 544.1 976.6 544 976 C 548 975 552.1 974 556.1 973 C 557.5 972.7 558.9 972.3 560.2 972 C 562.2 971.5 564.2 971 566.2 970.5 C 567.4 970.2 568.5 969.9 569.8 969.6 C 572.6 969.1 575.1 968.9 578 969ZM 823 927 C 825.9 929.9 826.2 933.3 827 937.2 C 827.2 938 827.3 938.9 827.5 939.7 C 827.9 941.4 828.3 943.1 828.6 944.9 C 829.2 947.5 829.8 950.1 830.3 952.8 C 830.7 954.4 831.1 956.1 831.4 957.8 C 831.7 959 831.7 959 831.9 960.2 C 833.1 965.8 833.1 965.8 832 968 C 824.5 963.6 816.1 957.5 813 949 C 813.6 946.9 813.6 946.9 814.7 944.6 C 815.1 943.7 815.5 942.9 816 942 C 816.4 941.2 816.9 940.3 817.3 939.4 C 818.2 937.7 819 936 819.9 934.3 C 820.2 933.5 820.6 932.8 821 932 C 822.1 929.9 822.1 929.9 823 927ZM 500 987 C 499.2 993.1 496.5 998.1 492.7 1002.9 C 489.2 1005.6 487.3 1006.1 483 1006 C 476.6 1004.1 472.4 999.8 468 995 C 468.3 994.3 468.7 993.7 469 993 C 471.5 992.2 471.5 992.2 474.9 991.5 C 476.7 991.1 476.7 991.1 478.5 990.7 C 479.8 990.4 481 990.1 482.3 989.9 C 483.6 989.6 484.8 989.3 486.1 989 C 495.4 987 495.4 987 500 987ZM 297 1031 C 295.7 1032.9 294.3 1034.8 292.9 1036.6 C 291.8 1038.2 291.8 1038.2 290.6 1039.8 C 288 1043 288 1043 281 1049 C 274.7 1046.4 268.5 1043.7 262 1041 C 262 1039.3 262 1037.7 262 1036 C 266.5 1035.1 271 1034.2 275.5 1033.4 C 277 1033.1 278.6 1032.8 280.1 1032.5 C 282.3 1032.1 284.5 1031.6 286.7 1031.2 C 287.7 1031 287.7 1031 288.8 1030.8 C 292 1030.2 293.8 1029.9 297 1031ZM 322 1025 C 320.8 1034.3 316.2 1041.9 308.9 1047.7 C 304.2 1051 300.6 1051.2 295 1051 C 296.3 1049 297.7 1047 299 1045 C 300.5 1042.7 301.9 1040.5 303.3 1038.1 C 304.2 1036.8 305 1035.4 305.9 1034.1 C 306.3 1033.4 306.6 1032.7 307 1032 C 309.3 1028.5 310.9 1026.7 315.1 1025.6 C 319 1025 319 1025 322 1025ZM 816 912 C 815.4 921.5 813.2 930.9 808 939 C 802 932.5 801.5 923.4 801 915 C 802.9 914.5 804.9 914 806.8 913.5 C 807.9 913.2 809 912.9 810.1 912.7 C 813 912 813 912 816 912ZM 808 893 C 809.9 893.1 809.9 893.1 812 894 C 815.5 898.2 815.7 902.8 816 908 C 814.2 908.5 812.5 909 810.8 909.5 C 809.8 909.8 808.8 910.1 807.8 910.3 C 805 911 805 911 801 911 C 801.2 903.9 802.9 898.1 808 893ZM 517 955 C 519 957.7 520.7 960 522.3 962.9 C 522.7 963.6 523 964.3 523.5 965 C 523.9 965.7 524.3 966.4 524.7 967.2 C 525.1 967.9 525.5 968.7 526 969.4 C 529 974.9 529 974.9 529 976 C 521.6 977.5 521.6 977.5 514 979 C 515 971.1 516 963.2 517 955ZM 400 985 C 402.3 988.4 403.6 991.9 405.1 995.7 C 405.4 996.4 405.7 997.1 406 997.8 C 406.6 999.5 407.3 1001.3 408 1003 C 406.6 1003.3 405.2 1003.7 403.8 1004 C 403 1004.2 402.2 1004.4 401.4 1004.6 C 399 1005 399 1005 395 1005 C 396.2 998.2 397.9 991.6 400 985ZM 378 1014 C 375.9 1018 374.2 1020.2 370 1022 C 364.3 1022.5 361 1022 356 1019 C 359.2 1016.9 361.6 1016.2 365.3 1015.4 C 367 1015 367 1015 368.7 1014.6 C 371.9 1014 374.8 1013.9 378 1014ZM 323 1002 C 323.3 1002 323.7 1002 324 1002 C 324 1007.6 324 1013.2 324 1019 C 317 1022 317 1022 314 1021 C 317 1014.7 319.9 1008.5 323 1002ZM 845 979 C 845.3 981.4 845.7 983.7 846 986.1 C 846.1 986.7 846.2 987.4 846.3 988 C 846.9 992.4 847.1 996.6 847 1001 C 845.6 998.3 844.6 995.9 843.9 992.9 C 843.8 992.1 843.6 991.4 843.4 990.6 C 843.2 989.8 843 989 842.9 988.2 C 842.7 987.5 842.5 986.7 842.3 985.9 C 841.9 983.9 841.4 982 841 980 C 843 979 843 979 845 979ZM 433 1001 C 433 1004.5 432.2 1005.4 430 1008 C 427.6 1007.2 427.6 1007.2 425 1006 C 424.7 1005 424.3 1004 424 1003 C 427 1002.3 429.9 1001.7 433 1001ZM 140 1053 C 143.6 1053 147.3 1053 151 1053 C 150.3 1054.7 149.7 1056.3 149 1058 C 144.5 1056 144.5 1056 140 1054 C 140 1053.7 140 1053.3 140 1053ZM 263 1052 C 266 1053 268.9 1054 272 1055 C 271.3 1055.7 270.7 1056.3 270 1057 C 267.5 1056.9 267.5 1056.9 265 1056 C 264.3 1054.7 263.7 1053.4 263 1052Z"/>
+          <mask id="sigLetters" maskUnits="userSpaceOnUse" x="20" y="460" width="1000" height="860"><path class="sig-pen sig-l" d="M160 756.3 165.3 815 170 895 172 961.7 170 1015 165.3 1051.7 156.7 1088.3 145.3 1131.7 132 1165 122 1183 129.3 1173.7 140 1145 152 1105 161.3 1069.7 172 1040.3 190 1025.7 214.7 1021.7 240 1030.3 263.3 1045.7 260 1028.3 260 995 272 969.7 294.7 956.3 318.7 963 328 985 321.3 1021.7 303.3 1047 276.7 1060.3 258.7 1056.3 280 1059 308 1041.7 326.7 1001.7 333.3 1013.7 345.3 1030.3 368 1033.7 390 1019 398 978.3 400.7 938.3 405.3 978.3 412 1008.3 426.7 1019 438.7 989.7 443.3 938.3 450 976.3 464 1005.7 486.7 1015.7 505.3 992.3 513.3 939 524.7 943 540 976.3 561.3 997.7 583.3 985.7 591.3 929.7 590.7 893.7 573.3 883 606.7 880.3 648 871.7 696.7 859.7 663.3 873 633.3 901.7 614.7 940.3 616 978.3 646.7 992.3 693.3 989.7 733.3 972.3 768 955 784 915 777.3 885.7 757.3 881.7 732 911 720 955 736 988.3 768 992.3 800 976.3 821.3 953.7 833.3 921.7 837.3 868.3 840 795 846.7 733.7 854.7 763 858 841.7 857.3 928.3 854.7 980.3 858.7 1028.3 863.3 1061.7"/></mask>
+          <mask id="sigWave" maskUnits="userSpaceOnUse" x="20" y="460" width="1000" height="860"><path class="sig-pen sig-w" d="M126.7 1052.3 166.7 1068.3 220 1095 313.3 1145 400 1198.3 493.3 1245 593.3 1268.3 660 1253 696.7 1209.7 713.3 1128.3 718 1028.3 720 895 722 695 726 548.3 734.7 508.3 748 521.7 766.7 595 790 708.3 813.3 815 833.3 921.7 850 1001.7 860 1061.7"/><path class="sig-pen sig-s" d="M72 1043 113.3 1047 160 1050.3 260 1028.3 393.3 1000.3 593.3 959.7 793.3 916.3 960 875"/></mask>
+        </defs>
+        <use href="#sigShape" mask="url(#sigLetters)"/>
+        <use href="#sigShape" mask="url(#sigWave)"/>
+      </g>
+    </svg>
+  </h1>
+  <p class="byline" id="byline">
+    <span class="sr-only">By Laura F. Corcuera</span>
+    <span class="byline-vis" aria-hidden="true">
+      <span class="ghost">By Laura F. Corcuera</span>
+      <span class="type"><span id="typeText">By Laura F. Corcuera</span><span class="caret"></span></span>
+    </span>
+  </p>
+  <a class="cue" id="heroCue" href="#reel">Desplázate para iniciar un nuevo capítulo<span class="cue-line" aria-hidden="true"></span></a>
+</section>
+
+<section class="reel" id="reel" aria-label="La apertura de Maison Corcuera">
+  <div class="stage" id="reelStage">
+    <p class="caption" id="caption" aria-hidden="true">Próximamente<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></p>
+    <canvas id="reelCanvas" role="img" aria-label="Próximamente. Vídeo: una mujer coloca en una fachada el cartel de Maison Corcuera, próxima apertura"></canvas>
+    <figure class="cartel" id="cartel">
+      <div class="cartel-paper">
+        <div class="cartel-panel">
+          <svg class="cartel-mark" viewBox="26 8 588 266" aria-hidden="true" focusable="false">
+            <use href="#mcMaison" transform="translate(100.3 100) scale(1.63975 1.60221) translate(-186.258 -73.710)"/>
+            <use href="#mcCorcuera" transform="translate(0 39.945)"/>
+            <path class="lg-rule" d="M100 254H297M343 254H540"/>
+            <path class="lg-star" d="M320 239Q323 251 335 254Q323 257 320 269Q317 257 305 254Q317 251 320 239Z"/>
+          </svg>
+          <p class="cartel-when">Próxima apertura</p>
+          <p class="cartel-date" aria-hidden="true">XX/XX/XXXX</p>
+        </div>
+      </div>
+      <figcaption class="sr-only">Cartel: Maison Corcuera, próxima apertura. Fecha por anunciar.</figcaption>
+    </figure>
+    <a class="reel-cue" id="reelCue" href="#contacto">Desplázate para ver la información de contacto<span class="cue-line" aria-hidden="true"></span></a>
+  </div>
+</section>
+
+<div class="wrap">
+<section id="contacto" class="closing">
+  <span class="badge" aria-hidden="true"><img src="assets/monogram.png" alt=""></span>
+  <h2>Maison Corcuera</h2>
+  <p class="by">By Laura F. Corcuera</p>
+  <dl class="facts" id="servicios">
+    <div><dt>Centro especializado</dt><dd>Estética avanzada y belleza</dd></div>
+    <div><dt>Servicios</dt><dd>Láser, tratamientos faciales y cuidado de tu piel</dd></div>
+  </dl>
+  <p class="place">
+    <strong>Castejón (Navarra)</strong>
+    <span class="addr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1c-2.8 0-5 2.2-5 5 0 3.6 5 9 5 9s5-5.4 5-9c0-2.8-2.2-5-5-5Zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/></svg>Sarasate 15</span>
+  </p>
+  <div class="social" role="list" aria-label="Redes sociales">
+    <span class="social-ic pending" role="listitem"><img src="assets/icon-linkedin.png" alt="LinkedIn (enlace pendiente)"></span>
+    <a class="social-ic" role="listitem" href="https://www.instagram.com/maisoncorcuera/" target="_blank" rel="noopener noreferrer"><img src="assets/icon-instagram.png" alt="Instagram de Maison Corcuera"></a>
+    <span class="social-ic pending" role="listitem"><img src="assets/icon-x.png" alt="X (enlace pendiente)"></span>
+    <span class="social-ic pending" role="listitem"><img src="assets/icon-youtube.png" alt="YouTube (enlace pendiente)"></span>
+  </div>
+</section>
+</div>
+</main>
+
+<div class="wrap">
+<footer class="foot">
+  <span>MAISON CORCUERA</span>
+  <a href="https://www.instagram.com/maisoncorcuera/" target="_blank" rel="noopener noreferrer">@maisoncorcuera ↗</a>
+</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const root=document.documentElement;
+const clamp01=v=>v<0?0:v>1?1:v;
+const remap=(v,a,b)=>clamp01((v-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>t*t*(3-2*t);
+const easeOut=t=>1-Math.pow(1-t,3);
+const sine=t=>(1-Math.cos(Math.PI*t))/2;   /* gentle in-out: peak speed ~1.6x the average */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* runs fn(0..1) once per frame for dur ms, then resolves */
+const frames=(dur,fn)=>new Promise(res=>{
+  if(dur<=0){fn(1);res();return}
+  const t0=performance.now();
+  (function tick(now){const r=Math.min(1,(now-t0)/dur);fn(r);r<1?requestAnimationFrame(tick):res()})(t0);
+});
+
+function applyReduced(){root.classList.toggle('reduced',reduce.matches)}
+applyReduced();
+
+/* intro: the logo assembles and Laura's signature writes itself (both CSS),
+   then the byline types itself. When it ends the page lets the visitor move
+   on (see settle) and shows the cue. */
+const BY='By Laura F. Corcuera';
+const byline=$('byline'),typeText=$('typeText');
+let typeTimer=0,introTimers=[],introOver=false;
+function playIntro(){
+  if(reduce.matches){finishIntro();return}
+  typeText.textContent='';
+  introTimers.push(setTimeout(()=>{
+    let i=0;
+    byline.classList.add('typing');
+    typeTimer=setInterval(()=>{
+      typeText.textContent=BY.slice(0,++i);
+      if(i>=BY.length){clearInterval(typeTimer);byline.classList.add('done');introTimers.push(setTimeout(finishIntro,400))}
+    },52);
+  },3200));
+}
+function finishIntro(){
+  introTimers.forEach(clearTimeout);introTimers=[];clearInterval(typeTimer);
+  typeText.textContent=BY;byline.classList.add('done');
+  if(introOver)return;
+  introOver=true;settle();
+}
+
+/* reel: the real opening video, 48 frames (400x600) in one sprite sheet,
+   sampled more densely where the camera moves. It plays on its own at a
+   steady 9 fps inside a still frame — no zoom, no scroll — with a short
+   dissolve at the end of each frame so the motion flows instead of jumping. */
+const COLS=8,FRAMES=48,FW=400,FH=600,FPS=9;
+const PAPER={x:85.5,y:132.5,w:271,h:387.1};    /* the sign's paper in the last frame (measured) */
+const BLUR=16;                                 /* px of blur the footage arrives with */
+const reel=$('reel'),stageEl=$('reelStage'),canvas=$('reelCanvas'),ctx=canvas.getContext('2d');
+const cartel=$('cartel'),caption=$('caption'),dots=caption.querySelectorAll('.dot');
+const reelCue=$('reelCue'),heroCue=$('heroCue'),toTop=$('toTop'),closing=$('contacto');
+const sprite=new Image();
+let spriteReady=false,W=0,H=0,dpr=1,geo={s:1,x:0,y:0,w:0,h:0};
+const stage={state:'ready',frame:0,mix:0,blur:BLUR,video:1,sign:0,signBlur:0,cap:0,capIn:0,dots:0};
+
+function layout(){
+  dpr=Math.min(2,window.devicePixelRatio||1);
+  W=stageEl.clientWidth;H=stageEl.clientHeight;
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+  /* full height on wide screens; on narrow ones the sign keeps a 10% margin */
+  const s=Math.min(H/FH,.8*W/PAPER.w);
+  geo={s,w:FW*s,h:FH*s,x:(W-FW*s)/2,y:(H-FH*s)/2};
+  /* the comic caption sits in the panel's top-left corner, inside the screen */
+  const m=Math.max(14,Math.min(28,W*.025));
+  caption.style.left=Math.max(geo.x,0)+m+'px';
+  caption.style.top=Math.max(geo.y,0)+m+'px';
+  if(reduce.matches){cartel.style.removeProperty('--pw');cartel.style.transform='';return}
+  /* the web sign sits exactly where the filmed one ends: the cut needs no movement */
+  cartel.style.setProperty('--pw',(PAPER.w*s).toFixed(2)+'px');
+  const cx=geo.x+(PAPER.x+PAPER.w/2)*s,cy=geo.y+(PAPER.y+PAPER.h/2)*s;
+  cartel.style.transform=`translate(${(cx-W/2).toFixed(2)}px,${(cy-H/2).toFixed(2)}px)`;
+}
+/* tiles touch in the sheet: sample 1px inside each edge so neighbours never bleed in */
+function drawTile(i,x,y,w,h){
+  const kx=w/FW,ky=h/FH;
+  ctx.drawImage(sprite,(i%COLS)*FW+1,Math.floor(i/COLS)*FH+1,FW-2,FH-2,x+kx,y+ky,w-2*kx,h-2*ky);
+}
+let shownDots=-1;
+function drawStage(){
+  if(!W||reduce.matches)return;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  if(spriteReady&&stage.video>0){
+    drawTile(stage.frame,geo.x,geo.y,geo.w,geo.h);
+    if(stage.mix>.01){ctx.globalAlpha=stage.mix;drawTile(stage.frame+1,geo.x,geo.y,geo.w,geo.h);ctx.globalAlpha=1}
+  }
+  canvas.style.filter=stage.blur>.05?`blur(${stage.blur.toFixed(2)}px)`:'none';
+  canvas.style.opacity=stage.video;
+  cartel.style.opacity=stage.sign;
+  cartel.style.filter=stage.signBlur>.05?`blur(${stage.signBlur.toFixed(2)}px)`:'none';
+  /* the caption pops in with a small overshoot, then lifts away */
+  const p=stage.capIn,k=p<.7?lerp(.8,1.05,easeOut(p/.7)):lerp(1.05,1,(p-.7)/.3);
+  caption.style.opacity=stage.cap;
+  caption.style.transform=`translateY(${((1-stage.cap)*-10*(p>=1)).toFixed(1)}px) rotate(-2deg) scale(${k.toFixed(3)})`;
+  if(stage.dots!==shownDots){shownDots=stage.dots;dots.forEach((d,i)=>d.style.opacity=i<stage.dots?1:0)}
+}
+function setStage(done){
+  Object.assign(stage,{state:done?'done':'ready',frame:done?FRAMES-1:0,mix:0,blur:done?0:BLUR,video:done?0:1,sign:done?1:0,signBlur:0,cap:0,capIn:0,dots:0});
+  drawStage();
+}
+/* the chapter, from the moment the page arrives on the panel (ms):
+   a comic caption announces it, the focus pulls in, the footage plays once,
+   then a focus pull hands over to the web sign: the footage drifts out of
+   focus while the sign comes into focus in exactly the same place (the
+   filmed sign uses another typeface, so the two are never seen sharp together) */
+const T_CAP=250,T_DOT=[620,880,1140],T_CAP_OUT=2000,T_FOCUS0=2000,T_FOCUS=1100,T_PLAY=2350,T_HOLD=550;
+const T_DEFOCUS=700,BLUR_OUT=10,T_SIGN=700,T_OUT=900;
+function playStage(){
+  return new Promise(res=>{
+    const step=1000/FPS,tLast=T_PLAY+(FRAMES-1)*step,tSign=tLast+T_HOLD,total=tSign+250+T_OUT;
+    stage.state='playing';
+    const t0=performance.now();
+    (function tick(now){
+      const t=now-t0;
+      stage.capIn=remap(t,T_CAP,T_CAP+340);
+      stage.cap=t<T_CAP_OUT?smooth(remap(t,T_CAP,T_CAP+180)):1-smooth(remap(t,T_CAP_OUT,T_CAP_OUT+320));
+      stage.dots=T_DOT.filter(d=>t>=d).length;
+      stage.blur=Math.max(BLUR*(1-easeOut(remap(t,T_FOCUS0,T_FOCUS0+T_FOCUS))),BLUR_OUT*Math.pow(remap(t,tSign,tSign+T_DEFOCUS),2));
+      const ft=Math.max(0,(t-T_PLAY)/step),f0=Math.min(FRAMES-1,Math.floor(ft));
+      stage.frame=f0;stage.mix=f0<FRAMES-1?smooth(remap(ft-f0,.6,1)):0;
+      stage.sign=smooth(remap(t,tSign+150,tSign+150+T_SIGN));
+      stage.signBlur=8*(1-easeOut(remap(t,tSign+150,tSign+150+T_SIGN+200)));
+      stage.video=1-smooth(remap(t,tSign+250,tSign+250+T_OUT));
+      drawStage();
+      if(t<total)requestAnimationFrame(tick);
+      else{setStage(true);res()}
+    })(t0);
+  });
+}
+/* reached the stage some other way (scrollbar, reload): show the sign.
+   Back at the hero: get the chapter ready to play again. */
+function syncStage(){
+  if(playing||reduce.matches)return;
+  const top=reel.getBoundingClientRect().top;
+  if(stage.state!=='done'&&top<=2)setStage(true);
+  else if(stage.state==='done'&&top>=innerHeight-1)setStage(false);
+  if(scrollY<2&&starHome==='logo'){starHome='nav';navGlyph.style.opacity=''}
+}
+
+/* the nav star: on the first move it leaves the badge (its fluorescent seat
+   stays) and flies into the logo's star while the page is still; coming back
+   to the hero it flies home before anything else happens */
+const navStar=$('navStar'),navGlyph=navStar.querySelector('svg'),flyingStar=$('flyingStar');
+const logoStar=$('logoStar'),logoGlow=document.querySelector('.logo .lg-glow');
+let starHome='nav';
+const pulse=(el,k,ms)=>{if(el&&el.animate)el.animate([{scale:1},{scale:k,offset:.35},{scale:1}],{duration:ms,easing:'ease-out'})};
+function flyStar(toLogo){
+  const a=navStar.getBoundingClientRect(),b=logoStar.getBoundingClientRect();
+  const nav={x:a.left+a.width/2,y:a.top+a.height/2,s:8},logo={x:b.left+b.width/2,y:b.top+b.height/2,s:Math.max(10,b.width)};
+  const p0=toLogo?nav:logo,p1=toLogo?logo:nav,c={x:logo.x,y:nav.y}; /* arcs out along the nav line, then down */
+  if(toLogo)navGlyph.style.opacity=0;
+  return frames(toLogo?1150:950,r=>{
+    const e=sine(r),u=1-e;
+    const x=u*u*p0.x+2*u*e*c.x+e*e*p1.x,y=u*u*p0.y+2*u*e*c.y+e*e*p1.y;
+    flyingStar.style.opacity=r<.06?r/.06:r>.93?(1-r)/.07:1;
+    flyingStar.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${lerp(p0.s,p1.s,e)/12}) rotate(${(toLogo?e:-e)*270}deg)`;
+  }).then(()=>{
+    flyingStar.style.opacity=0;
+    if(toLogo){starHome='logo';pulse(logoStar,1.5,520);pulse(logoGlow,1.7,720)}
+    else{starHome='nav';navGlyph.style.opacity='';pulse(navStar,1.35,420)}
+    return wait(toLogo?480:380);
+  });
+}
+
+function onFrame(){
+  const max=root.scrollHeight-innerHeight;
+  $('progress').style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;
+  toTop.classList.toggle('on',scrollY>4);
+}
+
+/* guided flow: three stops — the hero, the sign, the contact screen. Once an
+   animation has finished, any interaction moves on to the next stop; only
+   the back gestures go back. Every move plays at its own fixed pace, with
+   pauses so each moment can breathe. Input is ignored while a move plays —
+   and until the intro has finished, which is why `playing` starts true. */
+let stops=[],playing=true,queued=-1;
+function buildStops(){
+  const maxY=Math.max(0,root.scrollHeight-innerHeight);
+  const r0=Math.min(maxY,Math.round(reel.getBoundingClientRect().top+scrollY));
+  const end=Math.min(maxY,Math.round(closing.getBoundingClientRect().top+scrollY));
+  stops=[0,r0];
+  if(end>r0+40)stops.push(end);
+  if(maxY-stops[stops.length-1]>120)stops.push(maxY);
+}
+const stopAt=y=>stops.findIndex(s=>Math.abs(s-y)<=2);
+/* a "Desplázate…" cue is always the last thing to appear, and only once the
+   visitor can actually move on from where the page rests */
+function updateCue(){
+  const at=playing||reduce.matches?-1:stopAt(scrollY);
+  heroCue.classList.toggle('on',at===0);
+  reelCue.classList.toggle('on',at===1&&stage.state==='done');
+}
+function settle(){
+  playing=false;onFrame();syncStage();updateCue();
+  if(queued>=0){const q=queued;queued=-1;goTo(q)}
+}
+/* the page travels at a calm pace: about 1.5 s per screen */
+function travel(from,to){
+  const d=Math.abs(to-from),dur=d<2?0:Math.min(2400,Math.max(1100,800+d*.8));
+  return frames(dur,r=>{window.scrollTo(0,lerp(from,to,sine(r)));onFrame()});
+}
+async function goTo(i){
+  if(playing||i<0||i>=stops.length)return;
+  const from=scrollY,to=stops[i];
+  const chapter=i===1&&stage.state==='ready'&&from<=to+2;
+  if(Math.abs(to-from)<2&&!chapter)return;
+  playing=true;updateCue();
+  if(from<2&&to>2&&starHome==='nav'){await wait(260);await flyStar(true);await wait(260)}
+  await travel(from,to);
+  if(chapter){await playStage();await wait(320)}
+  if(to<2&&starHome==='logo'){await wait(220);await flyStar(false)}
+  settle();
+}
+function navigate(dir){
+  if(playing||!stops.length)return;
+  const y=scrollY,at=stopAt(y);
+  let i=-1;
+  if(at>=0)i=at+dir;
+  else if(dir>0)i=stops.findIndex(s=>s>y);
+  else stops.forEach((s,k)=>{if(s<y)i=k});
+  goTo(i);
+}
+
+/* wheel and trackpad: one gesture, one move. A gesture ends after a short
+   silence, so trackpad momentum can't trigger a second one. */
+let lastWheel=0,wheelSum=0,wheelUsed=false;
+addEventListener('wheel',e=>{
+  if(reduce.matches||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  e.preventDefault();
+  const now=performance.now();
+  if(now-lastWheel>220){wheelSum=0;wheelUsed=false}
+  lastWheel=now;
+  if(playing){wheelUsed=true;return}
+  if(wheelUsed)return;
+  wheelSum+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
+  if(Math.abs(wheelSum)>14){wheelUsed=true;navigate(Math.sign(wheelSum))}
+},{passive:false});
+
+/* touch: a swipe up moves on, a swipe down goes back; a tap is a click */
+let touchY=null,touchUsed=false;
+addEventListener('touchstart',e=>{touchY=e.touches.length===1?e.touches[0].clientY:null;touchUsed=false},{passive:true});
+addEventListener('touchmove',e=>{
+  if(reduce.matches||touchY===null||e.touches.length!==1)return;
+  e.preventDefault();
+  if(touchUsed||playing)return;
+  const dy=touchY-e.touches[0].clientY;
+  if(Math.abs(dy)>30){touchUsed=true;navigate(Math.sign(dy))}
+},{passive:false});
+
+/* keys: any key moves on, except the ones that mean "back", Tab (focus),
+   and Enter/Space on a focused link, which keep their usual job */
+const BACK_KEYS=new Set(['ArrowUp','PageUp','ArrowLeft','Backspace']);
+const QUIET_KEYS=new Set(['Tab','Shift','Control','Alt','AltGraph','Meta','OS','Escape','CapsLock','NumLock','ScrollLock','ContextMenu','Fn','FnLock','Unidentified','Dead']);
+addEventListener('keydown',e=>{
+  if(reduce.matches||e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key;
+  if(QUIET_KEYS.has(k)||/^F\d{1,2}$/.test(k)||/^(Audio|Media|Volume|Launch|Browser)/.test(k))return;
+  if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;
+  if((k==='Enter'||k===' ')&&e.target.closest&&e.target.closest('a,button'))return;
+  e.preventDefault();
+  if(e.repeat)return;
+  if(k==='Home'){goTo(0);return}
+  if(k==='End'){goTo(stops.length-1);return}
+  navigate(BACK_KEYS.has(k)||(k===' '&&e.shiftKey)?-1:1);
+});
+
+/* clicks: in-page links travel to their stop (one used while a move plays
+   runs right after it); other links act as usual; a click anywhere else
+   moves on */
+function focusQuiet(el){if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(a){
+    const id=a.getAttribute('href').slice(1),el=id&&$(id);
+    if(!el||id==='main')return;
+    if(reduce.matches){
+      if(id==='inicio'){e.preventDefault();window.scrollTo(0,0);focusQuiet(el)}
+      return;
+    }
+    e.preventDefault();
+    let best=0;
+    if(id==='reel')best=1;
+    else if(id!=='inicio'){
+      const top=el.getBoundingClientRect().top+scrollY;
+      stops.forEach((s,i)=>{if(Math.abs(s-top)<Math.abs(stops[best]-top))best=i});
+    }
+    if(playing)queued=best;else goTo(best);
+    if(id!=='reel')focusQuiet(el);
+    return;
+  }
+  if(reduce.matches||e.button!==0||playing)return;
+  if(e.target.closest&&e.target.closest('a,button,input,select,textarea,label,summary'))return;
+  if(String(getSelection&&getSelection()||'').length)return;
+  navigate(1);
+});
+
+/* scrollbar drags, focus moves and the like still render correctly */
+let pending=false;
+addEventListener('scroll',()=>{
+  if(playing||pending)return;
+  pending=true;
+  requestAnimationFrame(()=>{pending=false;onFrame();syncStage();updateCue()});
+},{passive:true});
+
+addEventListener('resize',()=>{
+  const was=stopAt(scrollY);
+  layout();buildStops();
+  if(was>=0&&!playing&&!reduce.matches)window.scrollTo(0,stops[Math.min(was,stops.length-1)]);
+  drawStage();onFrame();syncStage();updateCue();
+});
+
+sprite.onload=()=>{spriteReady=true;drawStage()};
+sprite.src='assets/stage-sprite.jpg';
+
+reduce.addEventListener('change',()=>{
+  applyReduced();layout();
+  if(reduce.matches){
+    finishIntro();
+    cartel.style.opacity='';cartel.style.filter='';canvas.style.filter='';canvas.style.opacity='';caption.style.opacity=0;
+    flyingStar.style.opacity=0;navGlyph.style.opacity='';starHome='nav';
+    updateCue();
+  }else{buildStops();drawStage();onFrame();syncStage();updateCue()}
+});
+
+layout();buildStops();drawStage();onFrame();updateCue();
+addEventListener('load',()=>{buildStops();syncStage();updateCue()});
+playIntro();
+</script>
+</body>
+</html>
